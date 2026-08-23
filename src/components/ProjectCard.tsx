@@ -1,13 +1,35 @@
 "use client";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import type { Project } from "@/lib/projects";
 import { Locale } from "@/lib/i18n";
 
-function VideoPreview({ slug, fallback }: { slug: string; fallback: React.ReactNode }) {
+function ImagePreview({ slug }: { slug: string }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return <>{fallback}</>;
+  const [triedPng, setTriedPng] = useState(false);
+  const [src, setSrc] = useState(`/images/${slug}.jpg`);
+  if (failed) return null;
+  return (
+    <img
+      src={src}
+      alt=""
+      onError={() => {
+        if (!triedPng) {
+          setTriedPng(true);
+          setSrc(`/images/${slug}.png`);
+        } else {
+          setFailed(true);
+        }
+      }}
+      className="absolute inset-0 h-full w-full object-cover"
+      loading="lazy"
+    />
+  );
+}
+
+function VideoPreview({ slug }: { slug: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
   return (
     <video
       src={`/previews/${slug}.mp4`}
@@ -23,8 +45,28 @@ function VideoPreview({ slug, fallback }: { slug: string; fallback: React.ReactN
 }
 
 function Mockup({ slug }: { slug: string }) {
-  // Per-project animated scene — CSS + framer motion, no images, no AI look
   const common = "absolute inset-0";
+  if (slug === "cogito") {
+    return (
+      <div className={common + " bg-[#0B0E10] p-3"}>
+        <div className="flex h-full flex-col gap-1.5">
+          {[
+            { who: "You", text: "Need a fast realtime layer?" },
+            { who: "Cogito", text: "Rooms · typing · presence — sub 40ms." },
+            { who: "You", text: "Ship it." },
+          ].map((m, i) => (
+            <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.18 }} className={`max-w-[78%] border px-2 py-1.5 text-[10px] ${i === 1 ? "self-start border-white/10 bg-white/[0.04] text-white/70" : "self-end border-accent/30 bg-accent/10 text-white"}`}>
+              <span className="text-mono text-[7px] tracking-[0.12em] text-white/40">{m.who}</span>
+              <div>{m.text}</div>
+            </motion.div>
+          ))}
+          <div className="mt-auto flex items-center gap-2 border border-white/10 bg-white/[0.02] px-2 py-1 text-mono text-[7px] tracking-[0.12em] text-white/40">
+            <span className="h-1.5 w-1.5 animate-pulse bg-accent" /> COGITO IS TYPING...
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (slug === "mobtakar") {
     return (
       <div className={common + " bg-[#0B1010] p-3"}>
@@ -102,28 +144,6 @@ function Mockup({ slug }: { slug: string }) {
       </div>
     );
   }
-  if (slug === "cogito") {
-    return (
-      <div className={common + " bg-[#0B0E10] p-3"}>
-        <div className="flex h-full flex-col gap-1.5">
-          {[
-            { who: "You", text: "Need a fast realtime layer?" },
-            { who: "Cogito", text: "Rooms · typing · presence — sub 40ms." },
-            { who: "You", text: "Ship it." },
-          ].map((m, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.18 }} className={`max-w-[78%] border px-2 py-1.5 text-[10px] ${i === 1 ? "self-start border-white/10 bg-white/[0.04] text-white/70" : "self-end border-accent/30 bg-accent/10 text-white"}`}>
-              <span className="text-mono text-[7px] tracking-[0.12em] text-white/40">{m.who}</span>
-              <div>{m.text}</div>
-            </motion.div>
-          ))}
-          <div className="mt-auto flex items-center gap-2 border border-white/10 bg-white/[0.02] px-2 py-1 text-mono text-[7px] tracking-[0.12em] text-white/40">
-            <span className="h-1.5 w-1.5 animate-pulse bg-accent" /> COGITO IS TYPING...
-          </div>
-        </div>
-      </div>
-    );
-  }
-  // Generic editorial mockup for others
   return (
     <div className={common + " bg-[#0C0F0F] p-3"}>
       <div className="flex h-full flex-col gap-2">
@@ -153,19 +173,18 @@ function Mockup({ slug }: { slug: string }) {
 }
 
 export default function ProjectCard({ p, locale, index }: { p: Project; locale: Locale; index: number }) {
+  const directHref = p.live || p.href;
   return (
-    <Link href={`/${locale}/work/${p.slug}`} className="group block border border-line bg-bg-soft transition hover:border-line-strong" data-cursor="hover">
+    <a href={directHref} target="_blank" rel="noopener noreferrer" className="group block border border-line bg-bg-soft transition hover:border-line-strong" data-cursor="hover">
       <div className="flex items-center justify-between border-b border-line px-4 py-2 text-mono text-[10px] tracking-[0.14em] text-muted">
-        <span>
-          {(index + 1).toString().padStart(2, "0")} — {p.category}
-        </span>
+        <span>{(index + 1).toString().padStart(2, "0")} — {p.category}</span>
         <span className="text-muted-2">{p.year}</span>
       </div>
 
       <div className="relative aspect-[16/10] overflow-hidden bg-bg">
         <Mockup slug={p.slug} />
-        <VideoPreview slug={p.slug} fallback={null} />
-        {/* overlay to keep mockup faintly visible until video loads, then video covers it */}
+        <ImagePreview slug={p.slug} />
+        <VideoPreview slug={p.slug} />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
         <div className="absolute bottom-3 right-3 grid h-7 w-7 place-items-center border border-white/15 bg-black/50 text-white backdrop-blur transition group-hover:bg-accent group-hover:text-black">
           <span className="text-[11px]">↗</span>
@@ -177,9 +196,7 @@ export default function ProjectCard({ p, locale, index }: { p: Project; locale: 
           <h3 className="text-[22px] font-semibold leading-none tracking-tight md:text-[24px]">{p.title}</h3>
           <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: p.color }} />
         </div>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
-          {locale === "fr" ? p.description.fr : p.description.en}
-        </p>
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{locale === "fr" ? p.description.fr : p.description.en}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {p.stack.map((s) => (
             <span key={s} className="border border-line bg-bg px-2 py-1 text-mono text-[9px] tracking-[0.12em] text-muted">
@@ -188,6 +205,6 @@ export default function ProjectCard({ p, locale, index }: { p: Project; locale: 
           ))}
         </div>
       </div>
-    </Link>
+    </a>
   );
 }

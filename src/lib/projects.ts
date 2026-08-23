@@ -28,6 +28,20 @@ export const projects: Project[] = [
     role: { en: "Founder · Full-stack", fr: "Fondateur · Full-stack" },
   },
   {
+    slug: "cogito",
+    title: "Cogito",
+    category: "Startup — Cogito",
+    year: "2026",
+    stack: ["React", "Vite", "Realtime"],
+    color: "#1AFF85",
+    href: "https://github.com/LaidiMohammed/COGITO",
+    description: {
+      en: "My startup — realtime collaboration & chat platform. Rooms, typing indicators, presence — built for student teams to ship faster.",
+      fr: "Ma startup — plateforme collaborative & chat temps réel. Salons, indicateurs de saisie, présence — conçue pour que les équipes étudiantes livrent plus vite.",
+    },
+    role: { en: "Founder · Realtime", fr: "Fondateur · Temps réel" },
+  },
+  {
     slug: "atom-dz",
     title: "Atom DZ",
     category: "Web Platform — Maps",
@@ -54,20 +68,6 @@ export const projects: Project[] = [
       fr: "Horaires de prière (adhan), récitation du Coran, 40 hadiths An-Nawawi et visuels 3D de mosquée. Sobre, respectueux, rapide.",
     },
     role: { en: "Full-stack · 3D", fr: "Full-stack · 3D" },
-  },
-  {
-    slug: "cogito",
-    title: "Cogito",
-    category: "Realtime — Chat",
-    year: "2026",
-    stack: ["React", "Vite", "Realtime"],
-    color: "#FF3B30",
-    href: "https://github.com/LaidiMohammed/COGITO",
-    description: {
-      en: "Realtime chat application — rooms, typing indicators, clean minimal interface built for speed.",
-      fr: "Application de chat temps réel — salons, indicateurs de saisie, interface minimale et rapide.",
-    },
-    role: { en: "Frontend · Realtime", fr: "Frontend · Temps réel" },
   },
   {
     slug: "metal-sport",
