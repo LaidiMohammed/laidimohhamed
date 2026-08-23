@@ -26,7 +26,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <ScrollProgress />
 
       {/* HERO */}
-      <section className="relative overflow-x-hidden border-b border-line">
+      <section className="relative overflow-visible border-b border-line">
         {/* grid bg with subtle zoom on scroll */}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:80px_80px]" />
         <div className="relative mx-auto max-w-[1600px] px-6 pt-10 pb-10 md:px-10 md:pt-14 md:pb-12">
@@ -100,11 +100,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="flex flex-col gap-6 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
             <div>
               <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● {t.featured.kicker}</div>
-              <h2 className="mt-2 text-display text-[clamp(28px,8vw,56px)] leading-[0.9] md:text-[4.2vw]">
-                <span className="block overflow-hidden">
+              <h2 className="mt-2 text-display text-[clamp(24px,5.2vw,56px)] leading-[0.9] md:text-[4.2vw]">
+                <span className="block max-w-full overflow-visible whitespace-normal break-words">
                   <Chars text={t.featured.title} inView stagger={0.022} />
                 </span>
-                <span className="block overflow-hidden text-muted">
+                <span className="block max-w-full overflow-visible whitespace-normal break-words text-muted">
                   <Chars text={t.featured.title2} inView stagger={0.022} delay={0.12} />
                 </span>
               </h2>
@@ -133,7 +133,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Reveal variant="left">
             <div className="px-6 py-10 md:px-10 md:py-14">
               <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● {t.mobtakar.kicker}</div>
-              <h3 className="mt-3 overflow-hidden text-display text-[clamp(36px,10vw,72px)] leading-none md:text-[5.5vw]">
+              <h3 className="mt-3 max-w-full overflow-visible whitespace-nowrap text-display text-[clamp(32px,7.5vw,72px)] leading-none md:text-[5.5vw]">
                 <Chars text={t.mobtakar.title} inView stagger={0.04} />
               </h3>
               <p className="mt-4 max-w-[48ch] text-[17px] leading-relaxed text-muted">{t.mobtakar.desc}</p>
@@ -218,11 +218,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Reveal variant="left">
             <div>
               <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● {t.about.kicker}</div>
-              <h2 className="mt-2 text-display text-[clamp(30px,8vw,56px)] leading-[0.9] md:text-[3.8vw]">
-                <span className="block overflow-hidden">
+              <h2 className="mt-2 text-display text-[clamp(24px,5vw,56px)] leading-[0.9] md:text-[3.8vw]">
+                <span className="block max-w-full overflow-visible whitespace-normal break-words">
                   <Chars text={t.about.title} inView stagger={0.022} />
                 </span>
-                <span className="block overflow-hidden text-muted">
+                <span className="block max-w-full overflow-visible whitespace-normal break-words text-muted">
                   <Chars text={t.about.title2} inView stagger={0.022} delay={0.1} />
                 </span>
               </h2>
@@ -264,11 +264,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-10">
           <div>
             <div className="text-mono text-[11px] tracking-[0.18em] opacity-60">CONTACT — AVAILABLE NOW</div>
-            <div className="text-display text-[8vw] leading-none md:text-[4vw]">
-              <span className="block overflow-hidden">
+            <div className="text-display text-[clamp(28px,6vw,64px)] leading-none md:text-[4vw]">
+              <span className="block max-w-full overflow-visible whitespace-normal break-words">
                 <Chars text={t.contact.title} inView stagger={0.028} />
               </span>
-              <span className="block overflow-hidden">
+              <span className="block max-w-full overflow-visible whitespace-normal break-words">
                 <Chars text={t.contact.title2} inView stagger={0.028} delay={0.1} />
               </span>
             </div>

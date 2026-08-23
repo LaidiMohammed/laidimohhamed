@@ -14,11 +14,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <div className="grid gap-10 md:grid-cols-[0.9fr_1.1fr]">
         <div>
           <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● {t.about.kicker}</div>
-          <h1 className="mt-2 text-display text-[10vw] leading-[0.85] md:text-[5vw]">
-            <span className="block overflow-hidden">
+          <h1 className="mt-2 max-w-full overflow-visible text-display text-[clamp(32px,7vw,72px)] leading-[0.85] md:text-[5vw]">
+            <span className="block max-w-full overflow-visible whitespace-nowrap">
               <Chars text={t.about.title} stagger={0.025} />
             </span>
-            <span className="block overflow-hidden text-muted">
+            <span className="block max-w-full overflow-visible whitespace-nowrap text-muted">
               <Chars text={t.about.title2} stagger={0.025} delay={0.16} />
             </span>
           </h1>

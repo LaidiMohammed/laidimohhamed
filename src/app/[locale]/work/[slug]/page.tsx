@@ -33,7 +33,7 @@ export default async function ProjectPage({
           <div className="text-mono text-[11px] tracking-[0.18em] text-accent">
             {p.category} — {p.year}
           </div>
-          <h1 className="mt-2 overflow-hidden text-display text-[12vw] leading-none md:text-[6vw]">
+          <h1 className="mt-2 max-w-full overflow-visible whitespace-nowrap text-display text-[clamp(32px,8vw,84px)] leading-none md:text-[6vw]">
             <Chars text={p.title} stagger={0.04} />
           </h1>
           <p className="mt-4 max-w-[48ch] text-[17px] leading-relaxed text-muted">

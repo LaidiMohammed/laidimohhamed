@@ -20,11 +20,11 @@ export default function ContactPage() {
       <div className="grid gap-10 md:grid-cols-[1.05fr_0.95fr]">
         <div>
           <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● CONTACT</div>
-          <h1 className="mt-2 overflow-hidden text-display text-[12vw] leading-[0.85] md:text-[6vw]">
-            <span className="block overflow-hidden">
+          <h1 className="mt-2 max-w-full overflow-visible text-display text-[clamp(32px,8vw,84px)] leading-[0.85] md:text-[6vw]">
+            <span className="block max-w-full overflow-visible whitespace-normal break-words">
               <Chars text="Let's build" stagger={0.03} />
             </span>
-            <span className="block overflow-hidden text-accent">
+            <span className="block max-w-full overflow-visible whitespace-normal break-words text-accent">
               <Chars text="something real." stagger={0.03} delay={0.18} />
             </span>
           </h1>

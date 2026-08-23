@@ -25,11 +25,11 @@ export default function Hero({
         style={{ scale, opacity, y }}
         className="text-display w-full max-w-full leading-[0.86] tracking-[-0.045em]"
       >
-        {/* character-by-character entrance + scroll zoom */}
-        <span className="block w-full overflow-visible text-[clamp(44px,12.5vw,176px)] leading-[0.86]">
+        {/* clamp tuned so longest word (MOHAMMED 8ch) fits viewport without mid-word break */}
+        <span className="block w-full max-w-full overflow-visible whitespace-nowrap text-[clamp(36px,10.5vw,148px)] leading-[0.86]">
           <Chars text={line1} stagger={0.032} delay={0.15} />
         </span>
-        <span className="block w-full overflow-visible text-[clamp(44px,12.5vw,176px)] leading-[0.86] text-accent">
+        <span className="block w-full max-w-full overflow-visible whitespace-nowrap text-[clamp(36px,9.2vw,128px)] leading-[0.86] text-accent">
           <Chars text={line2} stagger={0.032} delay={0.35} />
         </span>
       </motion.h1>

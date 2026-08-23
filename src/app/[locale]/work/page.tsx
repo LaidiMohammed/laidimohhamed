@@ -14,11 +14,11 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
     <div className="mx-auto max-w-[1600px] px-6 py-10 md:px-10 md:py-14">
       <div className="border-b border-line pb-8">
         <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● {t.nav.work} — 09 PROJECTS</div>
-        <h1 className="mt-2 text-display text-[12vw] leading-[0.85] md:text-[7vw]">
-          <span className="block overflow-hidden">
+        <h1 className="mt-2 text-display text-[clamp(36px,9vw,96px)] leading-[0.85] md:text-[7vw]">
+          <span className="block max-w-full overflow-visible whitespace-nowrap">
             <Chars text="Selected" inView stagger={0.03} />
           </span>
-          <span className="block overflow-hidden text-muted">
+          <span className="block max-w-full overflow-visible whitespace-nowrap text-muted">
             <Chars text="work" inView stagger={0.03} delay={0.14} />
           </span>
         </h1>
