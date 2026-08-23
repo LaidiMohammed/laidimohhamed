@@ -1,25 +1,18 @@
 "use client";
-import { useState } from "react";
 import { useParams } from "next/navigation";
+import Chars from "@/components/Chars";
 
 export default function ContactPage() {
   const params = useParams() as { locale: string };
   const locale = params.locale as "en" | "fr";
   const isFr = locale === "fr";
-  const [copied, setCopied] = useState<string | null>(null);
-
-  function copy(v: string) {
-    navigator.clipboard.writeText(v);
-    setCopied(v);
-    setTimeout(() => setCopied(null), 1400);
-  }
 
   const items = [
-    { k: "Email", v: "hamada.laidi.14@gmail.com", href: "mailto:hamada.laidi.14@gmail.com" },
-    { k: "WhatsApp", v: "+213 559 684 749", href: "https://wa.me/213559684749" },
-    { k: "GitHub", v: "github.com/LaidiMohammed", href: "https://github.com/LaidiMohammed" },
-    { k: "LinkedIn", v: "linkedin.com/in/mohammed-laidi", href: "https://www.linkedin.com/in/mohammed-laidi-30ba7529a" },
-    { k: "Instagram", v: "@mohammed_ld_4", href: "https://www.instagram.com/mohammed_ld_4" },
+    { k: "Email", v: "hamada.laidi.14@gmail.com", href: "mailto:hamada.laidi.14@gmail.com", label: "Email →" },
+    { k: "WhatsApp", v: "+213 559 684 749", href: "https://wa.me/213559684749", label: "Open →" },
+    { k: "GitHub", v: "github.com/LaidiMohammed", href: "https://github.com/LaidiMohammed", label: "Open →" },
+    { k: "LinkedIn", v: "linkedin.com/in/mohammed-laidi", href: "https://www.linkedin.com/in/mohammed-laidi-30ba7529a", label: "Open →" },
+    { k: "Instagram", v: "@mohammed_ld_4", href: "https://www.instagram.com/mohammed_ld_4", label: "Open →" },
   ];
 
   return (
@@ -27,9 +20,13 @@ export default function ContactPage() {
       <div className="grid gap-10 md:grid-cols-[1.05fr_0.95fr]">
         <div>
           <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● CONTACT</div>
-          <h1 className="mt-2 text-display text-[12vw] leading-[0.85] md:text-[6vw]">
-            Let&apos;s build <br />
-            <span className="text-accent">something real.</span>
+          <h1 className="mt-2 overflow-hidden text-display text-[12vw] leading-[0.85] md:text-[6vw]">
+            <span className="block overflow-hidden">
+              <Chars text="Let's build" stagger={0.03} />
+            </span>
+            <span className="block overflow-hidden text-accent">
+              <Chars text="something real." stagger={0.03} delay={0.18} />
+            </span>
           </h1>
           <p className="mt-4 max-w-[48ch] text-[17px] leading-relaxed text-muted">
             {isFr
@@ -39,19 +36,21 @@ export default function ContactPage() {
 
           <div className="mt-8 space-y-3">
             {items.map((it) => (
-              <div key={it.k} className="flex items-center justify-between gap-4 border border-line bg-bg-soft px-4 py-3">
+              <div key={it.k} className="group flex items-center justify-between gap-4 border border-line bg-bg-soft px-4 py-3 transition hover:border-line-strong">
                 <div>
                   <div className="text-mono text-[10px] tracking-[0.14em] text-muted">{it.k}</div>
-                  <a href={it.href} target="_blank" className="text-sm hover:text-accent">
+                  <a href={it.href} target="_blank" rel="noopener noreferrer" className="text-sm hover:text-accent">
                     {it.v}
                   </a>
                 </div>
-                <button
-                  onClick={() => copy(it.v)}
-                  className="grid h-8 place-items-center border border-line bg-bg px-3 text-mono text-[10px] tracking-[0.12em] hover:border-line-strong"
+                <a
+                  href={it.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="grid h-8 place-items-center bg-accent px-4 text-mono text-[10px] font-medium tracking-[0.12em] text-black transition hover:brightness-110"
                 >
-                  {copied === it.v ? (isFr ? "Copié" : "Copied") : "Copy"}
-                </button>
+                  {it.label}
+                </a>
               </div>
             ))}
           </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getDict, isLocale, Locale } from "@/lib/i18n";
+import Chars from "@/components/Chars";
 import { notFound } from "next/navigation";
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -14,9 +15,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div>
           <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● {t.about.kicker}</div>
           <h1 className="mt-2 text-display text-[10vw] leading-[0.85] md:text-[5vw]">
-            {t.about.title}
-            <br />
-            <span className="text-muted">{t.about.title2}</span>
+            <span className="block overflow-hidden">
+              <Chars text={t.about.title} stagger={0.025} />
+            </span>
+            <span className="block overflow-hidden text-muted">
+              <Chars text={t.about.title2} stagger={0.025} delay={0.16} />
+            </span>
           </h1>
           <div className="mt-6 border border-line bg-bg-soft p-4">
             <div className="text-mono text-[10px] tracking-[0.14em] text-muted">AT A GLANCE</div>

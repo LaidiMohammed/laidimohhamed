@@ -2,6 +2,7 @@ import { getDict, isLocale, Locale } from "@/lib/i18n";
 import { projects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
+import Chars from "@/components/Chars";
 import { notFound } from "next/navigation";
 
 export default async function WorkPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -14,7 +15,12 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
       <div className="border-b border-line pb-8">
         <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● {t.nav.work} — 09 PROJECTS</div>
         <h1 className="mt-2 text-display text-[12vw] leading-[0.85] md:text-[7vw]">
-          Selected <span className="text-muted">work</span>
+          <span className="block overflow-hidden">
+            <Chars text="Selected" inView stagger={0.03} />
+          </span>
+          <span className="block overflow-hidden text-muted">
+            <Chars text="work" inView stagger={0.03} delay={0.14} />
+          </span>
         </h1>
         <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-muted">
           {locale === "fr"

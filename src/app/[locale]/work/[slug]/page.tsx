@@ -3,6 +3,7 @@ import Link from "next/link";
 import { projects } from "@/lib/projects";
 import { isLocale, getDict, Locale } from "@/lib/i18n";
 import DetailPreview from "@/components/DetailPreview";
+import Chars from "@/components/Chars";
 
 export function generateStaticParams() {
   const locales = ["en", "fr"];
@@ -32,7 +33,9 @@ export default async function ProjectPage({
           <div className="text-mono text-[11px] tracking-[0.18em] text-accent">
             {p.category} — {p.year}
           </div>
-          <h1 className="mt-2 text-display text-[12vw] leading-none md:text-[6vw]">{p.title}</h1>
+          <h1 className="mt-2 overflow-hidden text-display text-[12vw] leading-none md:text-[6vw]">
+            <Chars text={p.title} stagger={0.04} />
+          </h1>
           <p className="mt-4 max-w-[48ch] text-[17px] leading-relaxed text-muted">
             {isFr ? p.description.fr : p.description.en}
           </p>
