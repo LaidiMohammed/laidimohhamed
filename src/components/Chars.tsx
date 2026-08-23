@@ -38,9 +38,9 @@ export default function Chars({ text, className, stagger = 0.025, delay = 0, inV
       style={{ display: "inline-block", overflow: "hidden" }}
     >
       {chars.map((c, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom">
+        <span key={i} className={`inline-block overflow-hidden align-bottom ${c === " " ? "w-[0.28em]" : ""}`}>
           <motion.span className="inline-block will-change-transform" variants={charVar}>
-            {c === " " ? "\u00A0" : c}
+            {c === " " ? " " : c}
           </motion.span>
         </span>
       ))}

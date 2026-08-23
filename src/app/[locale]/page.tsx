@@ -100,11 +100,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="flex flex-col gap-6 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
             <div>
               <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● {t.featured.kicker}</div>
-              <h2 className="mt-2 text-display text-[clamp(24px,5.2vw,56px)] leading-[0.9] md:text-[4.2vw]">
-                <span className="block max-w-full overflow-visible whitespace-normal break-words">
+              <h2 className="mt-2 text-display text-[clamp(24px,4.6vw,48px)] leading-[0.9] md:text-[4.2vw]">
+                <span className="block max-w-full overflow-visible whitespace-normal">
                   <Chars text={t.featured.title} inView stagger={0.022} />
                 </span>
-                <span className="block max-w-full overflow-visible whitespace-normal break-words text-muted">
+                <span className="block max-w-full overflow-visible whitespace-normal text-muted">
                   <Chars text={t.featured.title2} inView stagger={0.022} delay={0.12} />
                 </span>
               </h2>
@@ -219,10 +219,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <div>
               <div className="text-mono text-[11px] tracking-[0.18em] text-accent">● {t.about.kicker}</div>
               <h2 className="mt-2 text-display text-[clamp(24px,5vw,56px)] leading-[0.9] md:text-[3.8vw]">
-                <span className="block max-w-full overflow-visible whitespace-normal break-words">
+                <span className="block max-w-full overflow-visible whitespace-normal">
                   <Chars text={t.about.title} inView stagger={0.022} />
                 </span>
-                <span className="block max-w-full overflow-visible whitespace-normal break-words text-muted">
+                <span className="block max-w-full overflow-visible whitespace-normal text-muted">
                   <Chars text={t.about.title2} inView stagger={0.022} delay={0.1} />
                 </span>
               </h2>
@@ -264,11 +264,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-10">
           <div>
             <div className="text-mono text-[11px] tracking-[0.18em] opacity-60">CONTACT — AVAILABLE NOW</div>
-            <div className="text-display text-[clamp(28px,6vw,64px)] leading-none md:text-[4vw]">
-              <span className="block max-w-full overflow-visible whitespace-normal break-words">
+            <div className="text-display text-[clamp(26px,5.2vw,56px)] leading-none md:text-[4vw]">
+              <span className="block max-w-full overflow-visible whitespace-normal">
                 <Chars text={t.contact.title} inView stagger={0.028} />
               </span>
-              <span className="block max-w-full overflow-visible whitespace-normal break-words">
+              <span className="block max-w-full overflow-visible whitespace-normal text-accent">
                 <Chars text={t.contact.title2} inView stagger={0.028} delay={0.1} />
               </span>
             </div>
