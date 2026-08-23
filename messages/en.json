@@ -4,7 +4,7 @@
     "kicker": "Available for new projects — Oran, DZ · Remote worldwide",
     "line1": "Laidi",
     "line2": "Mohammed",
-    "sub": "Cybersecurity student at University of Oran 1 Ahmed Ben Bella — one of the best. Founder of Mobtakar, a collaborative platform between students. I build secure, fast web products for real clients.",
+    "sub": "Cybersecurity student at University of Oran 1 Ahmed Ben Bella — one of the best. Founder of Cogito, peer-to-peer knowledge platform — Innovation Prize. I build secure, fast web products for real clients.",
     "ctaWork": "View selected work",
     "ctaContact": "Start a project",
     "scroll": "Scroll"
@@ -17,14 +17,14 @@
     "viewAll": "All projects"
   },
   "mobtakar": {
-    "kicker": "Startup — مشروع مبتكر",
-    "title": "Mobtakar",
-    "desc": "A collaborative platform between students — projects, coordination and communication across faculties. Conceived, designed and built as a startup at Ahmed Ben Bella University.",
-    "cta": "Visit live platform",
+    "kicker": "Startup — Innovation Prize",
+    "title": "Cogito",
+    "desc": "Peer-to-peer knowledge sharing platform that turns solo study into collaborative synergy. Cogito centralizes resources and co-creates knowledge for student mutual aid — Prix de l'Innovation.",
+    "cta": "Visit Cogito live",
     "stats": [
-      { "v": "9", "k": "Projects shipped" },
-      { "v": "5", "k": "Client sites live" },
-      { "v": "1", "k": "Startup founded" }
+      { "v": "10", "k": "Projects shipped" },
+      { "v": "6", "k": "Live sites" },
+      { "v": "1", "k": "Startup — Innovation" }
     ]
   },
   "about": {

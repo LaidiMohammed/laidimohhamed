@@ -149,14 +149,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  href="https://academic-communication-platform.vercel.app"
+                  href="https://cogito-two.vercel.app"
                   target="_blank"
                   className="inline-flex h-11 items-center gap-2 bg-accent px-6 text-mono text-[11px] font-medium tracking-[0.14em] text-black hover:brightness-110"
                 >
                   {t.mobtakar.cta} <span>↗</span>
                 </a>
                 <Link
-                  href={`/${locale}/work/mobtakar`}
+                  href={`/${locale}/work/cogito`}
                   className="inline-flex h-11 items-center border border-line px-6 text-mono text-[11px] tracking-[0.14em] hover:border-line-strong"
                 >
                   Case study
@@ -164,48 +164,28 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </div>
 
               <div className="mt-8 flex flex-wrap gap-2 text-mono text-[10px] tracking-[0.12em] text-muted">
-                <span className="border border-line px-2 py-1">Next.js</span>
-                <span className="border border-line px-2 py-1">TypeScript</span>
-                <span className="border border-line px-2 py-1">Vercel</span>
-                <span className="border border-line px-2 py-1">مشروع مبتكر</span>
+                <span className="border border-line px-2 py-1">React</span>
+                <span className="border border-line px-2 py-1">Vite</span>
+                <span className="border border-line px-2 py-1">Realtime</span>
+                <span className="border border-line px-2 py-1">Innovation Prize</span>
               </div>
             </div>
           </Reveal>
 
           <Reveal variant="zoom">
             <div className="relative border-t border-line bg-bg p-6 md:border-l md:border-t-0 md:p-10">
-              <div className="border border-line bg-bg-soft">
+              <a href="https://cogito-two.vercel.app" target="_blank" className="block border border-line bg-bg-soft transition hover:border-accent/30">
                 <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
                   <span className="h-2 w-2 rounded-full bg-white/20" /><span className="h-2 w-2 rounded-full bg-white/20" /><span className="h-2 w-2 rounded-full bg-white/20" />
-                  <span className="ml-2 text-mono text-[9px] tracking-[0.14em] text-muted">academic-communication-platform.vercel.app</span>
+                  <span className="ml-2 text-mono text-[9px] tracking-[0.14em] text-muted">cogito-two.vercel.app — peer-to-peer</span>
                   <span className="ml-auto h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
                 </div>
-                <div className="aspect-[4/3] bg-[#0B1010] p-4">
-                  <div className="flex h-full flex-col gap-3">
-                    <div className="flex gap-2">
-                      <div className="h-7 flex-1 border border-white/10 bg-white/[0.04]" />
-                      <div className="h-7 w-20 bg-accent" />
-                    </div>
-                    <div className="grid flex-1 grid-cols-[120px_1fr] gap-3">
-                      <div className="space-y-2 border border-white/10 p-2">
-                        <div className="h-2 w-3/4 bg-white/20" />
-                        <div className="space-y-1 pt-2">
-                          <div className="h-1 bg-white/10" /><div className="h-1 bg-white/10" /><div className="h-1 w-2/3 bg-white/10" />
-                        </div>
-                      </div>
-                      <div className="space-y-2">
-                        <div className="border border-accent/20 bg-accent/10 p-2 text-[11px] text-white">Welcome to Mobtakar — collaborate, share, build.</div>
-                        <div className="grid grid-cols-2 gap-2">
-                          <div className="h-16 border border-white/10 bg-white/[0.03]" />
-                          <div className="h-16 border border-white/10 bg-white/[0.03]" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                <div className="aspect-[4/3] overflow-hidden bg-[#0B1010]">
+                  <img src="/images/cogito.png" alt="Cogito platform preview" className="h-full w-full object-cover" />
                 </div>
-              </div>
+              </a>
               <div className="mt-4 text-mono text-[10px] tracking-[0.14em] text-muted">
-                LIVE PREVIEW — AUTO-ANIMATED MOCKUP · HOVER TO INTERACT
+                CLICK PREVIEW → cogito-two.vercel.app
               </div>
             </div>
           </Reveal>
