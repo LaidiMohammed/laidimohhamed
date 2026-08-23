@@ -1,0 +1,54 @@
+{
+  "nav": { "work": "Work", "about": "About", "contact": "Contact" },
+  "hero": {
+    "kicker": "Available for new projects — Oran, DZ · Remote worldwide",
+    "line1": "Laidi",
+    "line2": "Mohammed",
+    "sub": "Cybersecurity student at University of Oran 1 Ahmed Ben Bella — one of the best. Founder of Mobtakar, a collaborative platform between students. I build secure, fast web products for real clients.",
+    "ctaWork": "View selected work",
+    "ctaContact": "Start a project",
+    "scroll": "Scroll"
+  },
+  "marquee": { "title": "Stack & Services" },
+  "featured": {
+    "kicker": "Selected work — 2025—2026",
+    "title": "Built for clients,",
+    "title2": "shipped to users.",
+    "viewAll": "All projects"
+  },
+  "mobtakar": {
+    "kicker": "Startup — مشروع مبتكر",
+    "title": "Mobtakar",
+    "desc": "A collaborative platform between students — projects, coordination and communication across faculties. Conceived, designed and built as a startup at Ahmed Ben Bella University.",
+    "cta": "Visit live platform",
+    "stats": [
+      { "v": "9", "k": "Projects shipped" },
+      { "v": "5", "k": "Client sites live" },
+      { "v": "1", "k": "Startup founded" }
+    ]
+  },
+  "about": {
+    "kicker": "About",
+    "title": "Security-minded.",
+    "title2": "Product-obsessed.",
+    "p1": "I'm Laidi Mohammed — cybersecurity student at Ahmed Ben Bella 1, one of the top students in my cohort. I started building for real clients early: schools, gyms, football clubs, and my own startup.",
+    "p2": "I care about speed, security and editorial craft. No AI slop, no generic gradients — just sharp typography, strong grids and motion that serves the content. Like Palomino, every project tells a story.",
+    "skillsTitle": "Capabilities"
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Let's build",
+    "title2": "something real.",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "github": "GitHub",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "footer": {
+    "rights": "© 2026 Laidi Mohammed. Oran, Algeria.",
+    "built": "Built with Next.js — deployed on Vercel."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "nav": { "work": "Projets", "about": "À propos", "contact": "Contact" },
+  "hero": {
+    "kicker": "Disponible pour nouveaux projets — Oran, DZ · À distance",
+    "line1": "Laidi",
+    "line2": "Mohammed",
+    "sub": "Étudiant en cybersécurité à l'Université Oran 1 Ahmed Ben Bella — parmi les meilleurs. Fondateur de Mobtakar, plateforme collaborative entre étudiants. Je construis des produits web sécurisés et rapides pour de vrais clients.",
+    "ctaWork": "Voir les projets",
+    "ctaContact": "Lancer un projet",
+    "scroll": "Défiler"
+  },
+  "marquee": { "title": "Stack & Services" },
+  "featured": {
+    "kicker": "Sélection — 2025—2026",
+    "title": "Conçu pour les clients,",
+    "title2": "livré aux utilisateurs.",
+    "viewAll": "Tous les projets"
+  },
+  "mobtakar": {
+    "kicker": "Startup — مشروع مبتكر",
+    "title": "Mobtakar",
+    "desc": "Une plateforme collaborative entre étudiants — projets, coordination et communication inter-facultés. Conçue, designée et développée comme startup à l'Université Ahmed Ben Bella.",
+    "cta": "Voir la plateforme",
+    "stats": [
+      { "v": "9", "k": "Projets livrés" },
+      { "v": "5", "k": "Sites clients en ligne" },
+      { "v": "1", "k": "Startup fondée" }
+    ]
+  },
+  "about": {
+    "kicker": "À propos",
+    "title": "Esprit sécurité.",
+    "title2": "Obsession produit.",
+    "p1": "Je suis Laidi Mohammed — étudiant en cybersécurité à Ahmed Ben Bella 1, parmi les meilleurs de ma promotion. J'ai commencé tôt à livrer pour de vrais clients : écoles, salles de sport, clubs de foot et ma propre startup.",
+    "p2": "J'accorde de l'importance à la vitesse, la sécurité et l'artisanat éditorial. Pas de soupe IA, pas de dégradés génériques — juste une typographie tranchante, des grilles fortes et du motion au service du contenu. Comme Palomino, chaque projet raconte une histoire.",
+    "skillsTitle": "Compétences"
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Construisons",
+    "title2": "quelque chose de vrai.",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "github": "GitHub",
+    "copy": "Copier",
+    "copied": "Copié"
+  },
+  "footer": {
+    "rights": "© 2026 Laidi Mohammed. Oran, Algérie.",
+    "built": "Construit avec Next.js — déployé sur Vercel."
+  }
+}

@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Laidi Mohammed — Portfolio
 
-## Getting Started
+Ultra-lux editorial portfolio — Palomino-level, not AI slop. Dark cinematic (`#070A0A` + electric green `#1AFF85`), grain, Lenis + GSAP ScrollTrigger, custom cursor, preloader, animated mockup previews per project.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router, src/) · TypeScript · Tailwind v4 · Framer Motion · GSAP · Lenis
+
+**Routes (EN/FR):** `/en`, `/fr`, `/[locale]/work`, `/[locale]/work/[slug]`, `/[locale]/about`, `/[locale]/contact` — 30 static pages.
+
+**Projects:** 9 from `github.com/LaidiMohammed` — Mobtakar (startup, live), Atom DZ, Sakeena Mosque, Cogito, Metal Sport, Learn With Erick, Bendella School, FC Sabah Oran, IA-GEN.
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000 -> redirects to /en
+npm run build # 30/30 SSG, 0 errors
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Replace mockups with real videos
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Animated CSS mockups are built-in fallback. To show real execution recordings:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Record each project (10-20s, 16:9, muted, loop).
+2. Export MP4 H.264 ~2-4MB, 1280x720.
+3. Drop into `public/previews/<slug>.mp4` (see `public/previews/README.md` for slug list).
 
-## Learn More
+Cards and detail pages auto-detect the file — if missing, the animated mockup stays.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+git add .
+git commit -m "feat: ultra-lux portfolio — Laidi Mohammed"
+# create repo on github.com (e.g. LaidiMohammed/portfolio)
+git remote add origin https://github.com/LaidiMohammed/portfolio.git
+git push -u origin master
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Then: **vercel.com → Add New Project → Import `LaidiMohammed/portfolio`** — no config needed. Build command `npm run build`, output `.next`.
 
-## Deploy on Vercel
+Env: no env vars required.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Socials
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Email: hamada.laidi.14@gmail.com
+- WhatsApp: +213559684749
+- GitHub: LaidiMohammed
+- LinkedIn: mohammed-laidi-30ba7529a
+- Instagram: mohammed_ld_4
